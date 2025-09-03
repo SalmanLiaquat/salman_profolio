@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="shortcut icon" href="image/light.png" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Ovo&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        ovo: ['Ovo', 'serif'],
+                    },
+                },
+            },
+            darkMode: 'class'
+        }
+    </script>
+</head>
+<style>
+    @keyframes flip {
+        0% {
+            transform: rotateX(90deg);
+            opacity: 0;
+        }
+
+        50% {
+            transform: rotateX(20deg);
+            opacity: 0.5;
+        }
+
+        100% {
+            transform: rotateX(0);
+            opacity: 1;
+        }
+    }
+
+    .animate-flip {
+        display: inline-block;
+        animation: flip 1s ease forwards;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+        font-family: 'Ovo', serif;
+    }
+
+    .dark h1 {
+        color: white;
+    }
+</style>
+
+<body class="overflow-x-hidden font-outfit 
+             bg-white text-black 
+             dark:bg-slate-900 dark:text-white 
+             transition-colors duration-300 ">
+    <nav id="navbar"
+        class="fixed w-full px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300">
+        
+        <!-- Light Logo -->
+        <img src="image/light.png" alt="Light mood" class="h-20 w-20 cursor-pointer mr-10 block dark:hidden">
+
+        <!-- Dark Logo -->
+        <img src="image/dark.png" alt="Dark mood" class="h-20 w-20 cursor-pointer mr-10 hidden dark:block">
+
+
+
+
+        <!-- Navigation Links -->
+        <ul id="nav-links" class="hidden md:flex items-center rounded-full px-12 py-3 gap-4 lg:gap-8 bg-white/50 backdrop-blur-md shadow-sm transition-all duration-300 font-ovo 
+           ">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#service">Service</a></li>
+            <li><a href="#my_work">My Work</a></li>
+        </ul>
+
+        <!-- Right Side -->
+        <div class="flex items-center gap-4">
+            <button id="theme-toggle" onclick="toggleTheme()">
+                <i id="theme-icon" class="fa-solid fa-moon w-6 cursor-pointer"></i>
+            </button>
+
+            <!-- Contact Btn -->
+            <a href="#contact"
+                class="  hidden lg:flex items-center border border-gray-500 rounded-full px-6 py-1.5 gap-3 hover:bg-gray-100 transition">
+                Contact Me
+                <i class="fa-solid fa-arrow-up-right-from-square w-3  "></i>
+            </a>
+
+            <!-- Mobile Menu Btn -->
+            <button id="menu-btn" class="block md:hidden ml-3 text-xl">
+                <i class="fa-solid fa-bars w-6 "></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <ul id="mobile-nav"
+            class="  absolute md:hidden flex-col py-10 px-10 right-0 top-0 bottom-0 w-64 h-screen bg-white shadow-lg z-50 transform translate-x-full transition-transform duration-500
+            dark:bg-slate-800 dark:text-white">
+            <!-- Close button -->
+            <button id="close-btn" class="absolute top-4 right-4 text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <li class="mb-6 mt-10"><a href="#home" class="nav-link">Home</a></li>
+            <li class="mb-6"><a href="#about" class="nav-link">About Me</a></li>
+            <li class="mb-6"><a href="#service" class="nav-link">Service</a></li>
+            <li class="mb-6"><a href="#my_work" class="nav-link">My Work</a></li>
+            <li class="mb-6"><a href="#contact" class="nav-link">Contact Me</a></li>
+        </ul>
+    </nav>
+
+
+
+    <!-- header -->
+    <div id="home" class="w-11/12 mx-auto   max-w-3xl h-screen flex flex-col justify-center items-center text-center  ">
+
+        <!-- Profile Image -->
+        <img src="image/profile.png" alt="profile"
+            class="rounded-full w-32 h-32  border-4 border-gray-200 shadow-lg mt-10">
+
+        <!-- Intro -->
+        <h3 class="text-lg font-medium text-gray-600 mt-4 dark:text-gray-400 ">
+            Hi! I am Salman <i class="fa-solid fa-hand text-yellow-500 ml-1"></i>
+        </h3>
+
+        <!-- Animated Heading -->
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mt-4 ">
+            <span id="flip-text" class="inline-block"></span>
+        </h1>
+
+        <!-- Description -->
+        <p class="mt-2 text-gray-600 leading-relaxed max-w-xl mb-3 dark:text-gray-400">
+            I am a passionate web developer with <span class="font-semibold">2 months of internship experience</span>
+            in a professional company. I love creating clean, responsive, and user-friendly web applications.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex flex-col md:flex-row items-center gap-4 mt-4">
+            <!-- Contact Button -->
+            <a href="#contact"
+                class="text-white  bg-gradient-to-r from-cyan-500 to-blue-500 border  rounded-full px-6 py-2 flex items-center gap-2 shadow-md hover:scale-105 transition">
+                Contact Me <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <!-- Download Resume Button -->
+            <a href="pdf/salman.pdf" download
+                class="   border border-gray-500 rounded-full px-6 py-2 flex items-center gap-2 shadow-md hover:scale-105 transition">
+                <i class="fa-solid fa-download "></i>My Resume
+            </a>
+        </div>
+        <div class="flex flex-row gap-4 items-center mt-4">
+            <!-- GitHub -->
+            <a href="https://github.com/SalmanLiaquat" target="_blank" class="text-gray-700 hover:text-black text-2xl">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/salman-liaquat-445397274" target="_blank"
+                class="text-gray-700 hover:text-blue-500 text-2xl ">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- About Me -->
+    <div id="about" class="w-full px-[12%] py-10 scroll-mt-24">
+        <h4 class="text-center mb-1 text-lg">Introduction</h4>
+        <h2 class="text-center text-5xl">About Me</h2>
+        <div class="flex w-full flex-col lg:flex-row items-center gap-20 my-20">
+            <div class="max-w-max mx-auto relative">
+                <img src="image/about.jpg" alt="About_image" class="w-64 sm:w-80 rounded-3xl max-w-none">
+                <div
+                    class="bg-white w-1/2 aspect-square absolute bottom-0 right-0 
+                rounded-full translate-x-1/4 translate-y-1/3 shadow-[0_4px_55px_rgba(0,0,0,0.25)] flex justify-center items-center">
+                    <img src="image/about1.png" alt="About_img " class="w-full">
+                </div>
+            </div>
+            <div class="flex-1">
+                <p class="mb-10 max-w-2xl dark:text-gray-400">I am a dedicated Software Engineer with a strong
+                    foundation in web
+                    development
+                    and problem-solving. Through my 2-month internship, I gained hands-on
+                    experience in real-world projects, enhancing both my technical and
+                    collaborative skills. Passionate about learning and innovation, I
+                    strive to deliver efficient, high-quality solutions.</p>
+                <ul class="grid lg:grid-cols-3 gap-4">
+                    <!-- Languages -->
+                    <li class="border-gray-500 border-[0.5px] rounded-2xl p-6 hover:bg-gray-100 cursor-pointer
+        hover:-translate-y-1 duration-500 hover:shadow-[4px_4px_0_#000] flex flex-col dark:hover:bg-slate-600">
+                        <i class="fa-solid fa-code w-7 mt-3"></i>
+                        <h3 class="text-lg text-gray-700 font-semibold my-4 dark:text-gray-400">Languages</h3>
+                        <p class="text-gray-600 text-sm dark:text-gray-400 ">HTML, CSS, TailwindCSS, JavaScript,
+                            React.js, PHP, Laravel
+                            Python</p>
+
+                        <p class="text-gray-600 dark:text-gray-400"><span class="font-semibold text-sm dark:text-gray-400">Database: <i
+                                    class="fa-solid fa-database "></i></span> MySQL</p>
+                    </li>
+
+                    <!-- Education -->
+                    <li class="border-gray-500 border-[0.5px] rounded-2xl p-6 hover:bg-gray-100 cursor-pointer
+        hover:-translate-y-1 duration-500 hover:shadow-[4px_4px_0_#000] flex flex-col">
+                        <i class="fa-solid fa-graduation-cap w-7 mt-3"></i>
+                        <h3 class="text-lg text-gray-700 font-semibold my-4 dark:text-gray-400">Education</h3>
+                        <p class="text-gray-600 text-sm dark:text-gray-400">BS Software Engineering</p>
+                        <p class="text-gray-600 text-sm dark:text-gray-400">The University of Lahore</p>
+                        <p class="text-gray-600 text-sm dark:text-gray-400">CGPA: 3.92</p>
+                    </li>
+
+                    <!-- Projects -->
+                    <li class="border-gray-500 border-[0.5px] rounded-2xl p-6 hover:bg-gray-100 cursor-pointer
+        hover:-translate-y-1 duration-500 hover:shadow-[4px_4px_0_#000] flex flex-col">
+                        <i class="fa-solid fa-diagram-project w-7 mt-3"></i>
+                        <h3 class="text-lg text-gray-700 font-semibold my-4 dark:text-gray-400">Projects</h3>
+                        <p class="text-gray-600 text-sm dark:text-gray-400">📝 Blog Website</p>
+                        <p class="text-gray-600 text-sm dark:text-gray-400 ">🏢 Company Website</p>
+                        <p class="text-gray-600 text-sm  dark:text-gray-400">⚡ SaaS Dashboard (Multi-Tenancy)</p>
+                    </li>
+                </ul>
+                <h4 class="text-xl font-semibold mt-3 mb-4">Tools I Use</h4>
+                <ul class="grid grid-cols-2 gap-4 text-gray-800">
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-solid fa-code text-blue-500"></i>
+                        <span class="dark:text-gray-400">Visual Studio Code</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-brands fa-python text-green-600"></i>
+                        <span class="dark:text-gray-400">PyCharm</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-brands fa-figma text-pink-600"></i>
+                        <span class="dark:text-gray-400">Figma</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-brands fa-git-alt text-orange-600"></i>
+                        <span class="dark:text-gray-400">Git</span>
+                    </li>
+                    <li class="flex items-center space-x-2">
+                        <i class="fa-solid fa-database text-yellow-600"></i>
+                        <span class="dark:text-gray-400">XAMPP</span>
+                    </li>
+                </ul>
+
+
+
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Services -->
+    <div id="service" class="w-full px-[12%] py-10 scroll-mt-24">
+        <h4 class="text-center mb-1 text-lg">What I Offer</h4>
+        <h2 class="text-center text-5xl">My Services</h2>
+        <p class="text-center text-gray-600 mt-5 mb-12 max-w-2xl mx-auto dark:text-gray-400"> I specialize in
+            building modern, responsive,
+            and user-friendly web applications tailored to client needs.
+            With a strong foundation in software engineering, I deliver solutions that blend performance with
+            creativity.
+            My services ensure seamless digital experiences that help businesses grow and succeed online.</p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+            <!-- Service Card -->
+            <div class="  bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
+                <!-- Icon -->
+                <div class="text-blue-500 text-5xl mb-4">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <!-- Title -->
+                <h3 class="  text-xl font-semibold mb-2 ">Web Design</h3>
+                <!-- Description -->
+                <p class="text-gray-600 mb-4">
+                    Crafting modern, responsive, and visually engaging web designs that ensure user-friendly
+                    experiences.
+                </p>
+                <!-- Link -->
+                <a href="#"
+                    class="text-blue-500 font-medium hover:border hover:rounded-full hover:px-2 hover:py-2 hover:border-gray-400 hover:bg-white hover:text-black">
+                    Read More →
+                </a>
+            </div>
+            <!-- Web Development Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
+                <!-- Icon -->
+                <div class="text-blue-500 text-5xl mb-4">
+                    <i class="fas fa-code"></i>
+                </div>
+                <!-- Title -->
+                <h3 class="text-xl font-semibold mb-2 ">Web Development</h3>
+                <!-- Description -->
+                <p class="text-gray-600 mb-4">
+                    Building fast, scalable, and secure websites using modern frameworks and technologies.
+                </p>
+                <!-- Link -->
+                <a href="#"
+                    class="text-blue-500 font-medium hover:border hover:rounded-full hover:px-2 hover:py-2 hover:border-gray-400 hover:bg-white hover:text-black">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- UI/UX Design Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
+                <!-- Icon -->
+                <div class="text-blue-500 text-5xl mb-4">
+                    <i class="fas fa-pencil-ruler"></i>
+                </div>
+                <!-- Title -->
+                <h3 class="text-xl font-semibold mb-2 ">UI/UX Design</h3>
+                <!-- Description -->
+                <p class="text-gray-600 mb-4">
+                    Designing intuitive, user-friendly, and visually appealing interfaces for seamless user experiences.
+                </p>
+                <!-- Link -->
+                <a href="#"
+                    class="text-blue-500 font-medium hover:border hover:rounded-full hover:px-2 hover:py-2 hover:border-gray-400 hover:bg-white hover:text-black">
+                    Read More →
+                </a>
+            </div>
+
+            <!-- Backend Development Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
+                <!-- Icon -->
+                <div class="text-blue-500 text-5xl mb-4">
+                    <i class="fas fa-server"></i>
+                </div>
+                <!-- Title -->
+                <h3 class="text-xl font-semibold mb-2 ">Backend Development</h3>
+                <!-- Description -->
+                <p class="text-gray-600 mb-4">
+                    Developing powerful server-side applications, APIs, and databases for robust functionality.
+                </p>
+                <!-- Link -->
+                <a href="#"
+                    class="text-blue-500 font-medium hover:border hover:rounded-full hover:px-2 hover:py-2 hover:border-gray-400 hover:bg-white hover:text-black">
+                    Read More →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- My Work -->
+
+    <div id="my_work" class="w-full px-[12%] py-10 scroll-mt-24">
+        <h4 class="text-center mb-1 text-lg">My Portfolio</h4>
+        <h2 class="text-center text-5xl">My Latest Work</h2>
+        <p class="text-center text-gray-600 mt-5 mb-12 max-w-2xl mx-auto dark:text-gray-400">
+            I have worked on a variety of professional projects, including building a fully functional company website
+            to showcase brand identity, developing a powerful SaaS dashboard with proper authentication and multitenancy
+            features for businesses, and creating a complete e-commerce store with smooth user experience and modern
+            design.
+        </p>
+    </div>
+
+
+    <!-- Contact Me -->
+
+    <div id="contact" class="w-full px-[12%] py-10 scroll-mt-24">
+        <h4 class="text-center mb-1 text-lg">Contact Me</h4>
+        <h2 class="text-center text-5xl">Get In Touch</h2>
+        <p class="text-center text-gray-600 mt-5 mb-12 max-w-2xl mx-auto dark:text-gray-400">
+            If you have any questions, feedback, or collaboration opportunities, don't hesitate to get in touch with me.
+        </p>
+        <form action="" class="max-w-2xl mx-auto">
+            <div class="grid grid-col-auto gap-6 my-10 mb-8">
+                <input type="text" placeholder="Your Name" class="flex-1 p-3 outline-none
+                border-[0.5px] border-gray-400 rounded-md bg-white ">
+                <input type="email" placeholder="Your Email" class=" flex-1 p-3 outline-none
+                border-[0.5px] border-gray-400 rounded-md bg-white">
+            </div>
+            <textarea rows="6" placeholder="Your Message"
+                class=" w-full p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white"></textarea>
+            <button type="submit"
+                class="text-white  bg-gradient-to-r from-cyan-500 to-blue-500 border  rounded-full px-6 py-2 flex items-center gap-2 shadow-md hover:scale-105 transition">Submit<i
+                    class="fa-solid fa-arrow-right"></i></button>
+        </form>
+
+    </div>
+
+
+
+    <!-- footer -->
+    <footer class="mt-20 mb-10 ">
+        <div class="text-center">
+            <!-- Logo -->
+            <img src="image/light.png" alt="light " class=" w-20 h-20 mx-auto mb-4 dark:hidden">
+            <img src="image/dark.png" alt="Dark " class="w-20 h-20 mx-auto mb-4 hidden dark:block">
+
+
+            <!-- Email -->
+            <div class="flex items-center justify-center gap-2 text-gray-700 dark:text-gray-400">
+                <i class="fa-solid fa-envelope text-lg"></i>
+                <a href="mailto:salmanliaqatedu@gmail.com" class=" hover:text-blue-500 transition">
+                    salmanliaqatedu@gmail.com
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="border-t border-gray-400 mx-[10%] mt-12 py-6 ">
+                <div class="flex flex-col sm:flex-row items-center justify-between">
+
+                    <!-- Left side -->
+                    <p class="text-sm text-gray-500 mb-4 sm:mb-0 dark:text-gray-400 ">
+                        © 2025 Salman Liaquat. All rights reserved.
+                    </p>
+
+                    <!-- Right side -->
+                    <div class="flex gap-4 text-lg">
+                        <a href="https://github.com/SalmanLiaquat" target="_blank" class="hover:text-black transition">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/salmanliaqat" target="_blank"
+                            class="hover:text-blue-600 transition">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
