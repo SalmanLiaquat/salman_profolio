@@ -501,17 +501,19 @@
         <p class="text-center text-gray-600 mt-5 mb-12 max-w-2xl mx-auto dark:text-gray-400">
             If you have any questions, feedback, or collaboration opportunities, don't hesitate to get in touch with me.
         </p>
-        <form action="https://api.web3forms.com/submit" method="POST" class="max-w-2xl mx-auto">
+        <form action="https://api.web3forms.com/submit" method="POST"
+            onsubmit="setTimeout(() => { window.location.reload(); }, 1000)" class="max-w-2xl mx-auto">
             <div class="grid grid-col-auto gap-6 my-10 mb-8">
                 <!-- Replace with your Access Key -->
                 <input type="hidden" name="access_key" value="98693e58-62e1-4cde-999c-c46c96b3c0bc">
                 <input type="text" placeholder="Your Name" class="flex-1 p-3 outline-none
-                border-[0.5px] border-gray-400 rounded-md bg-white "name="name" required>
+                border-[0.5px] border-gray-400 rounded-md bg-white " name="name" required>
                 <input type="email" placeholder="Your Email" class=" flex-1 p-3 outline-none
                 border-[0.5px] border-gray-400 rounded-md bg-white" name="email" required>
             </div>
             <textarea rows="6" placeholder="Your Message"
-                class=" w-full p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white" name="message" required></textarea>
+                class=" w-full p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white" name="message"
+                required></textarea>
             <button type="submit"
                 class="text-white  bg-gradient-to-r from-cyan-500 to-blue-500 border  rounded-full px-6 py-2 flex items-center gap-2 shadow-md hover:scale-105 transition">Submit<i
                     class="fa-solid fa-arrow-right"></i></button>
