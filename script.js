@@ -70,3 +70,60 @@ function toggleTheme() {
     themeIcon.classList.replace("fa-moon", "fa-sun");
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const carouselTrack = document.getElementById('carousel-track');
+    const projectCards = document.querySelectorAll('.project-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 2; // Start with the 3rd card (index 2) as prominent
+    const cardWidth = projectCards[0].offsetWidth + (parseInt(getComputedStyle(carouselTrack).gap) || 0); // Get card width + gap
+
+    // Function to update card prominence
+    function updateCarousel() {
+        // Remove prominence from all cards
+        projectCards.forEach((card, index) => {
+            card.classList.add('opacity-50', 'scale-90', 'shadow-md');
+            card.classList.remove('opacity-100', 'scale-100', 'shadow-lg'); // Assuming active has shadow-lg
+        });
+
+        // Add prominence to the current active card
+        if (projectCards[currentIndex]) {
+            projectCards[currentIndex].classList.remove('opacity-50', 'scale-90', 'shadow-md');
+            projectCards[currentIndex].classList.add('opacity-100', 'scale-100', 'shadow-lg');
+        }
+
+        // Calculate scroll position to center the current card
+        // This is a simplified calculation and might need adjustment for perfect centering
+        const offset = (carouselTrack.offsetWidth / 2) - (cardWidth / 2) - (currentIndex * cardWidth);
+        carouselTrack.style.transform = `translateX(${offset}px)`;
+    }
+
+    // Initialize carousel state
+    updateCarousel();
+
+    // Event listeners for navigation
+    nextBtn.addEventListener('click', () => {
+        if (currentIndex < projectCards.length - 1) {
+            currentIndex++;
+            updateCarousel();
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateCarousel();
+        }
+    });
+
+    // Optional: Add responsiveness for cardWidth recalculation on resize
+    window.addEventListener('resize', () => {
+        cardWidth = projectCards[0].offsetWidth + (parseInt(getComputedStyle(carouselTrack).gap) || 0);
+        updateCarousel(); // Re-center the current card
+    });
+
+    // Optional: Add drag/swipe functionality for touch devices
+    // This would involve more complex event handling (touchstart, touchmove, touchend)
+});
